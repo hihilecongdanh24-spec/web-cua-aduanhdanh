@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web luyện thi IELTS của AduAnhDanh - Listening, Reading, Writing và Speaking.">
+  <title>Web Của AduAnhDanh | IELTS Practice</title>
+  <style>
+    :root {
+      --navy: #14233f;
+      --navy-2: #20365c;
+      --blue: #315eea;
+      --teal: #21b6a8;
+      --gold: #f4b942;
+      --ink: #17233b;
+      --muted: #68758b;
+      --surface: #ffffff;
+      --bg: #f4f7fc;
+      --line: #e6ebf3;
+      --shadow: 0 14px 40px rgba(28, 48, 84, .09);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(230,235,243,.9);
+    }
+    .nav-wrap {
+      width: min(1160px, calc(100% - 40px)); margin: auto;
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: -.5px; white-space: nowrap; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px;
+      color: white; background: linear-gradient(135deg, var(--blue), #6c8cff); font-size: 18px;
+      box-shadow: 0 7px 16px rgba(49,94,234,.25);
+    }
+    .brand span:last-child { font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a { padding: 10px 13px; border-radius: 10px; color: #526078; font-size: 14px; font-weight: 650; transition: .2s; }
+    .nav-links a:hover { background: #eff3ff; color: var(--blue); }
+    .nav-cta { background: var(--navy); color: white !important; padding: 11px 17px !important; }
+    .menu-toggle { display: none; border: 0; background: #edf1fa; border-radius: 10px; padding: 9px 12px; color: var(--navy); }
+
+    .hero {
+      overflow: hidden; position: relative; color: white;
+      background: radial-gradient(circle at 83% 18%, rgba(75,124,255,.45), transparent 25%),
+                  radial-gradient(circle at 12% 100%, rgba(33,182,168,.24), transparent 30%),
+                  linear-gradient(115deg, #14233f 0%, #1b3765 58%, #294a89 100%);
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 430px; height: 430px; right: -90px; top: -210px; }
+    .hero::after { width: 560px; height: 560px; right: -150px; top: -275px; }
+    .hero-inner {
+      width: min(1160px, calc(100% - 40px)); margin: auto; min-height: 360px;
+      display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 40px; padding: 60px 0;
+      position: relative; z-index: 1;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.15); color: #dce7ff; font-size: 12px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(244,185,66,.15); }
+    h1 { margin: 18px 0 14px; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -1.8px; }
+    h1 span { color: #86e6dc; }
+    .hero-copy { color: #d0dbef; line-height: 1.75; max-width: 580px; margin: 0; font-size: 16px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer; border-radius: 12px; padding: 13px 18px; font-weight: 750; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--gold); color: #25324a; box-shadow: 0 8px 20px rgba(244,185,66,.2); }
+    .btn-ghost { background: rgba(255,255,255,.1); color: white; border: 1px solid rgba(255,255,255,.2); }
+    .hero-panel { justify-self: end; width: min(100%, 340px); padding: 23px; border-radius: 22px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 20px 50px rgba(0,0,0,.12); backdrop-filter: blur(10px); }
+    .panel-top { display: flex; justify-content: space-between; align-items: center; color: #d7e2f7; font-size: 13px; }
+    .panel-label { font-weight: 700; }
+    .level-pill { background: rgba(33,182,168,.2); color: #a8fff1; border-radius: 99px; padding: 6px 10px; font-size: 11px; font-weight: 800; }
+    .panel-score { font-size: 45px; letter-spacing: -2px; font-weight: 850; margin: 15px 0 2px; }
+    .panel-score small { font-size: 16px; color: #b9c8e1; font-weight: 600; letter-spacing: 0; }
+    .score-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; margin: 17px 0 9px; }
+    .score-bar span { display: block; width: 65%; height: 100%; background: linear-gradient(90deg, #21b6a8, #9ce9dc); border-radius: inherit; }
+    .panel-note { color: #c3d0e5; font-size: 12px; }
+    .panel-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .mini-stat { border-radius: 13px; background: rgba(10,22,44,.22); padding: 12px; }
+    .mini-stat strong { display: block; font-size: 18px; }
+    .mini-stat span { color: #c0cde2; font-size: 11px; }
+
+    .section { width: min(1160px, calc(100% - 40px)); margin: auto; padding: 62px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 26px; }
+    .kicker { color: var(--blue); font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 850; }
+    h2 { font-size: clamp(25px, 3vw, 34px); letter-spacing: -.9px; margin: 8px 0 0; }
+    .section-desc { color: var(--muted); max-width: 510px; line-height: 1.6; margin: 0; font-size: 14px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: 0 7px 24px rgba(28,48,84,.035); transition: .22s; display: flex; flex-direction: column; min-height: 252px; }
+    .skill-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #d5def4; }
+    .skill-icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 23px; margin-bottom: 18px; }
+    .listen .skill-icon { background: #e7f8f5; }
+    .read .skill-icon { background: #edf0ff; }
+    .write .skill-icon { background: #fff4df; }
+    .speak .skill-icon { background: #f8eafa; }
+    .skill-card h3 { margin: 0 0 8px; font-size: 19px; }
+    .skill-card p { color: var(--muted); font-size: 13px; line-height: 1.55; margin: 0 0 18px; }
+    .skill-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; margin-bottom: 16px; }
+    .tag { font-size: 11px; font-weight: 750; color: #62708a; background: #f1f4f9; border-radius: 7px; padding: 6px 8px; }
+    .card-link { display: flex; align-items: center; justify-content: space-between; color: var(--blue); font-size: 13px; font-weight: 800; border-top: 1px solid var(--line); padding-top: 14px; }
+    .arrow { font-size: 18px; transition: transform .2s; }
+    .skill-card:hover .arrow { transform: translateX(4px); }
+
+    .practice-section { padding-top: 5px; }
+    .practice-box { background: white; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: .78fr 1.22fr; }
+    .practice-side { padding: 30px; color: white; background: linear-gradient(150deg, #1c3156, #294d83); }
+    .practice-side .kicker { color: #8ce2d8; }
+    .practice-side h2 { margin-bottom: 12px; }
+    .practice-side p { color: #d0dbed; font-size: 14px; line-height: 1.7; }
+    .format-list { margin: 22px 0 0; padding: 0; list-style: none; }
+    .format-list li { display: flex; align-items: center; gap: 10px; color: #e2eaf7; font-size: 13px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .check { color: #83e2d7; font-weight: 900; }
+    .practice-content { padding: 30px; }
+    .practice-content h3 { margin: 0 0 8px; font-size: 20px; }
+    .practice-content > p { color: var(--muted); margin: 0 0 20px; line-height: 1.6; font-size: 14px; }
+    .practice-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab { cursor: pointer; border: 1px solid var(--line); background: #f8faff; color: #596780; padding: 9px 13px; border-radius: 10px; font-weight: 750; font-size: 12px; }
+    .tab.active { background: #eaf0ff; border-color: #cbd8ff; color: var(--blue); }
+    .detail-card { border: 1px solid var(--line); border-radius: 15px; padding: 18px; background: #fbfcff; }
+    .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .detail-top strong { font-size: 15px; }
+    .detail-time { color: var(--blue); background: #edf1ff; padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .detail-card p { color: var(--muted); margin: 0; line-height: 1.65; font-size: 13px; }
+    .detail-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .detail-bottom small { color: #77839a; }
+    .btn-small { background: var(--blue); color: white; padding: 10px 14px; border-radius: 9px; font-size: 12px; }
+
+    .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tip { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 21px; }
+    .tip-number { color: var(--teal); font-size: 12px; font-weight: 900; letter-spacing: 1px; }
+    .tip h3 { font-size: 16px; margin: 10px 0 7px; }
+    .tip p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+    footer { background: #111f38; color: #c2cee2; padding: 27px 20px; text-align: center; font-size: 12px; }
+    footer strong { color: white; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #172b4d; color: white; padding: 12px 17px; border-radius: 12px; box-shadow: var(--shadow); font-size: 13px; transition: .25s; z-index: 20; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr .75fr; gap: 20px; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .practice-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .nav-wrap { width: min(100% - 28px, 1160px); min-height: 66px; }
+      .brand span:last-child { font-size: 14px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 14px; right: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; }
+      .nav-links.open { display: flex; }
+      .hero-inner { width: min(100% - 32px, 1160px); grid-template-columns: 1fr; padding: 47px 0; }
+      .hero-panel { justify-self: stretch; width: 100%; }
+      .section { width: min(100% - 32px, 1160px); padding: 46px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 12px; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: 0; }
+      .practice-side, .practice-content { padding: 24px; }
+      .tips-grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Về đầu trang">
+        <span class="brand-mark">AD</span>
+        <span>Web Của AduAnhDanh</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#skills">Kỹ năng IELTS</a>
+        <a href="#practice">Luyện tập</a>
+        <a href="#tips">Mẹo học</a>
+        <a class="nav-cta" href="#practice">Bắt đầu học</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> IELTS learning space</div>
+          <h1>Web Của <span>AduAnhDanh</span></h1>
+          <p class="hero-copy">Không gian luyện thi IELTS của riêng mày. Chọn kỹ năng muốn cải thiện, làm quen với cấu trúc bài thi và luyện tập từng bước.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#skills">Khám phá kỹ năng <span style="margin-left:9px">→</span></a>
+            <a class="btn btn-ghost" href="#practice">Xem cách luyện tập</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Bảng mục tiêu học tập minh họa">
+          <div class="panel-top"><span class="panel-label">MỤC TIÊU IELTS</span><span class="level-pill">YOUR JOURNEY</span></div>
+          <div class="panel-score">6.5 <small>/ 9.0</small></div>
+          <div class="panel-note">Mục tiêu tham khảo — hãy đặt mục tiêu phù hợp với bản thân.</div>
+          <div class="score-bar"><span></span></div>
+          <div class="panel-note">Lộ trình minh họa, chưa phải điểm thi thực tế.</div>
+          <div class="panel-stats">
+            <div class="mini-stat"><strong>04</strong><span>Kỹ năng chính</span></div>
+            <div class="mini-stat"><strong>01</strong><span>Lộ trình học</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Explore the test</div>
+          <h2>4 kỹ năng trong IELTS</h2>
+        </div>
+        <p class="section-desc">IELTS đánh giá khả năng sử dụng tiếng Anh qua bốn kỹ năng. Chọn một mục bên dưới để xem cấu trúc và gợi ý luyện tập.</p>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card listen">
+          <div class="skill-icon">🎧</div>
+          <h3>Listening</h3>
+          <p>Luyện nghe hiểu hội thoại và bài độc thoại, nhận diện từ khóa và thông tin quan trọng.</p>
+          <div class="skill-meta"><span class="tag">4 Parts</span><span class="tag">40 câu hỏi</span><span class="tag">~30 phút</span></div>
+          <a class="card-link" href="#practice" data-skill="listening"><span>Luyện Listening</span><span class="arrow">→</span></a>
+        </article>
+        <article class="skill-card read">
+          <div class="skill-icon">📖</div>
+          <h3>Reading</h3>
+          <p>Đọc hiểu văn bản, tìm ý chính, xác định thông tin và xử lý các dạng câu hỏi thường gặp.</p>
+          <div class="skill-meta"><span class="tag">3 Sections</span><span class="tag">40 câu hỏi</span><span class="tag">60 phút</span></div>
+          <a class="card-link" href="#practice" data-skill="reading"><span>Luyện Reading</span><span class="arrow">→</span></a>
+        </article>
+        <article class="skill-card write">
+          <div class="skill-icon">✍️</div>
+          <h3>Writing</h3>
+          <p>Phát triển ý tưởng, tổ chức bài viết mạch lạc và sử dụng từ vựng, ngữ pháp phù hợp.</p>
+          <div class="skill-meta"><span class="tag">2 Tasks</span><span class="tag">60 phút</span><span class="tag">Viết bài</span></div>
+          <a class="card-link" href="#practice" data-skill="writing"><span>Luyện Writing</span><span class="arrow">→</span></a>
+        </article>
+        <article class="skill-card speak">
+          <div class="skill-icon">🗣️</div>
+          <h3>Speaking</h3>
+          <p>Luyện phản xạ giao tiếp, trình bày câu trả lời và mở rộng ý tưởng khi nói tiếng Anh.</p>
+          <div class="skill-meta"><span class="tag">3 Parts</span><span class="tag">11–14 phút</span><span class="tag">Phỏng vấn</span></div>
+          <a class="card-link" href="#practice" data-skill="speaking"><span>Luyện Speaking</span><span class="arrow">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section practice-section" id="practice">
+      <div class="practice-box">
+        <div class="practice-side">
+          <div class="kicker">Practice zone</div>
+          <h2>Khu vực luyện tập</h2>
+          <p>Chọn kỹ năng để xem dạng bài và thời gian làm bài thường gặp. Đây là trang khung để mày tiếp tục bổ sung đề thi, audio và bài chấm điểm sau này.</p>
+          <ul class="format-list">
+            <li><span class="check">✓</span> Làm quen cấu trúc đề thi</li>
+            <li><span class="check">✓</span> Chia nhỏ mục tiêu theo kỹ năng</li>
+            <li><span class="check">✓</span> Tự luyện theo thời gian</li>
+          </ul>
+        </div>
+        <div class="practice-content">
+          <h3 id="practiceTitle">Chọn kỹ năng muốn luyện</h3>
+          <p id="practiceIntro">Bấm một trong bốn kỹ năng để xem thông tin chi tiết và gợi ý bắt đầu.</p>
+          <div class="practice-tabs" role="tablist" aria-label="Chọn kỹ năng">
+            <button class="tab active" data-tab="listening">Listening</button>
+            <button class="tab" data-tab="reading">Reading</button>
+            <button class="tab" data-tab="writing">Writing</button>
+            <button class="tab" data-tab="speaking">Speaking</button>
+          </div>
+          <div class="detail-card" aria-live="polite">
+            <div class="detail-top"><strong id="detailName">Listening — Nghe hiểu</strong><span class="detail-time" id="detailTime">Khoảng 30 phút</span></div>
+            <p id="detailText">Bài thi gồm 4 phần với các đoạn hội thoại và độc thoại. Khi luyện, hãy tập trung đọc trước câu hỏi, nhận diện từ khóa và kiểm tra chính tả đáp án.</p>
+            <div class="detail-bottom"><small id="detailHint">Gợi ý: bắt đầu bằng các đoạn hội thoại ngắn.</small><button class="btn btn-small" id="startPractice">Bắt đầu luyện</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="section-head">
+        <div><div class="kicker">Study smarter</div><h2>Mẹo học hiệu quả</h2></div>
+        <p class="section-desc">Một vài nguyên tắc cơ bản để việc luyện IELTS có kế hoạch và dễ theo dõi hơn.</p>
+      </div>
+      <div class="tips-grid">
+        <article class="tip"><div class="tip-number">TIP 01</div><h3>Học đều mỗi ngày</h3><p>Dành một khoảng thời gian cố định để luyện tập. Buổi học ngắn nhưng đều đặn thường dễ duy trì hơn.</p></article>
+        <article class="tip"><div class="tip-number">TIP 02</div><h3>Ghi lại lỗi sai</h3><p>Lưu những lỗi về từ vựng, ngữ pháp và cách làm bài. Xem lại lỗi cũ để tránh lặp lại.</p></article>
+        <article class="tip"><div class="tip-number">TIP 03</div><h3>Luyện có bấm giờ</h3><p>Khi đã quen dạng bài, hãy luyện với giới hạn thời gian để cải thiện tốc độ và khả năng phân bổ thời gian.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>Được thiết kế cho <strong>Web Của AduAnhDanh</strong> · IELTS Practice Space</footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const skillInfo = {
+      listening: {
+        title: 'Listening — Nghe hiểu', time: 'Khoảng 30 phút',
+        text: 'Bài thi gồm 4 phần với các đoạn hội thoại và độc thoại. Khi luyện, hãy tập trung đọc trước câu hỏi, nhận diện từ khóa, nghe các từ đồng nghĩa và kiểm tra chính tả đáp án.',
+        hint: 'Gợi ý: bắt đầu bằng các đoạn hội thoại ngắn.'
+      },
+      reading: {
+        title: 'Reading — Đọc hiểu', time: '60 phút',
+        text: 'Bài thi có 3 phần và 40 câu hỏi. Luyện kỹ năng skimming để nắm ý chính, scanning để tìm thông tin và chú ý cách diễn đạt tương đương trong bài đọc.',
+        hint: 'Gợi ý: luyện True / False / Not Given và Matching Headings.'
+      },
+      writing: {
+        title: 'Writing — Viết', time: '60 phút',
+        text: 'Bài thi gồm 2 tasks. Academic Task 1 thường yêu cầu mô tả biểu đồ, bảng hoặc quy trình; General Training Task 1 yêu cầu viết thư. Task 2 là bài luận ở cả hai hình thức.',
+        hint: 'Gợi ý: lập dàn ý ngắn trước khi viết và dành thời gian kiểm tra bài.'
+      },
+      speaking: {
+        title: 'Speaking — Nói', time: '11–14 phút',
+        text: 'Phần thi nói gồm 3 parts: giới thiệu và phỏng vấn, nói theo chủ đề trên thẻ gợi ý, rồi thảo luận sâu hơn với giám khảo.',
+        hint: 'Gợi ý: ghi âm câu trả lời và nghe lại để phát hiện lỗi phát âm.'
+      }
+    };
+
+    const tabs = document.querySelectorAll('[data-tab]');
+    const cards = document.querySelectorAll('[data-skill]');
+    const toast = document.getElementById('toast');
+    let currentSkill = 'listening';
+
+    function showSkill(skill) {
+      const info = skillInfo[skill];
+      if (!info) return;
+      currentSkill = skill;
+      tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.tab === skill));
+      document.getElementById('practiceTitle').textContent = 'Luyện ' + info.title.split(' — ')[0];
+      document.getElementById('practiceIntro').textContent = 'Thông tin cơ bản và gợi ý luyện tập cho kỹ năng bạn đã chọn.';
+      document.getElementById('detailName').textContent = info.title;
+      document.getElementById('detailTime').textContent = info.time;
+      document.getElementById('detailText').textContent = info.text;
+      document.getElementById('detailHint').textContent = info.hint;
+    }
+
+    tabs.forEach(tab => tab.addEventListener('click', () => showSkill(tab.dataset.tab)));
+    cards.forEach(card => card.addEventListener('click', () => showSkill(card.dataset.skill)));
+
+    function notify(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(notify.timer);
+      notify.timer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    document.getElementById('startPractice').addEventListener('click', () => {
+      const skill = skillInfo[currentSkill].title.split(' — ')[0];
+      notify('Đã chọn ' + skill + '. Phần đề luyện thực tế có thể được thêm vào đây.');
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
+</body>
+</html>
